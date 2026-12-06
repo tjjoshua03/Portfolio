@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Joshua Yu — Developer Portfolio</title>
+    <style>
+      :root {
+        --bg: #0b1020;
+        --panel: #121a2d;
+        --muted: #9aa8bf;
+        --text: #edf2fb;
+        --accent: #71e0c0;
+        --line: #26324a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          16px/1.65 Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .wrap {
+        width: min(1080px, calc(100% - 40px));
+        margin: auto;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        background: rgba(11, 16, 32, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+        z-index: 3;
+      }
+      nav {
+        height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand {
+        font-weight: 800;
+        letter-spacing: 0.04em;
+      }
+      .brand span {
+        color: var(--accent);
+      }
+      nav ul {
+        display: flex;
+        gap: 24px;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .hero {
+        padding: 100px 0 82px;
+        display: grid;
+        grid-template-columns: 1.5fr 0.8fr;
+        gap: 50px;
+        align-items: center;
+      }
+      .eyebrow {
+        color: var(--accent);
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font-size: 12px;
+      }
+      h1 {
+        font-size: clamp(42px, 6vw, 68px);
+        line-height: 1.05;
+        letter-spacing: -0.05em;
+        margin: 18px 0;
+      }
+      h1 em {
+        font-style: normal;
+        color: var(--accent);
+      }
+      .lead {
+        color: #b6c2d5;
+        font-size: 18px;
+        max-width: 650px;
+      }
+      .actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 28px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        padding: 11px 18px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        font-weight: 650;
+      }
+      .btn.primary {
+        background: var(--accent);
+        color: #07131a;
+        border-color: var(--accent);
+      }
+      .hero-card,
+      .card {
+        background: linear-gradient(145deg, #16213a, #10182a);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 25px;
+      }
+      .hero-card .monogram {
+        width: 76px;
+        height: 76px;
+        border-radius: 20px;
+        background: var(--accent);
+        color: #07131a;
+        display: grid;
+        place-items: center;
+        font-size: 27px;
+        font-weight: 900;
+        margin-bottom: 20px;
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .hero-card strong {
+        display: block;
+        font-size: 20px;
+        margin-bottom: 4px;
+      }
+      section {
+        padding: 58px 0;
+        border-top: 1px solid var(--line);
+      }
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        margin-bottom: 28px;
+      }
+      h2 {
+        font-size: 30px;
+        letter-spacing: -0.03em;
+        margin: 0;
+      }
+      .section-head p {
+        color: var(--muted);
+        margin: 0;
+        font-size: 14px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 19px;
+      }
+      .card p {
+        margin: 0;
+        color: #aebbd0;
+      }
+      .tagrow {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 17px;
+      }
+      .tag {
+        font-size: 12px;
+        color: var(--accent);
+        border: 1px solid #31564f;
+        border-radius: 100px;
+        padding: 4px 10px;
+      }
+      .project {
+        display: flex;
+        flex-direction: column;
+        min-height: 190px;
+      }
+      .project .repo {
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .project .bottom {
+        margin-top: auto;
+        padding-top: 18px;
+      }
+      .skills {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .skill {
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--panel);
+      }
+      .skill b {
+        display: block;
+      }
+      .skill span {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .timeline {
+        border-left: 1px solid #3a4a66;
+        padding-left: 22px;
+      }
+      .timeline .item {
+        position: relative;
+        padding: 0 0 22px;
+      }
+      .timeline .item:before {
+        content: "";
+        position: absolute;
+        left: -28px;
+        top: 8px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+      footer {
+        padding: 35px 0;
+        color: var(--muted);
+        font-size: 13px;
+        border-top: 1px solid var(--line);
+      }
+      @media (max-width: 760px) {
+        nav ul {
+          gap: 10px;
+          font-size: 12px;
+        }
+        .hero {
+          grid-template-columns: 1fr;
+          padding: 65px 0;
+        }
+        .grid,
+        .skills {
+          grid-template-columns: 1fr;
+        }
+        .section-head {
+          display: block;
+        }
+        .section-head p {
+          margin-top: 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <nav>
+          <a class="brand" href="#">JOSHUA<span>.</span></a>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="hero" id="about">
+        <div>
+          <div class="eyebrow">
+            Computer Science Student · Developer in Progress
+          </div>
+          <h1>Hi, I'm Joshua<br /><em>Yu.</em></h1>
+          <p class="lead">
+            I am a Computer Science student building a foundation in programming
+            and web development. I enjoy learning by creating small projects,
+            experimenting with code, and improving through practice.
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="#projects">Explore My Work</a
+            ><a class="btn" href="https://github.com/tjjoshua03" target="_blank"
+              >GitHub Profile ↗</a
+            >
+          </div>
+        </div>
+        <aside class="hero-card">
+          <div class="monogram">JY</div>
+          <strong>Joshua Yu</strong>
+          <div class="meta">Computer Science Student</div>
+          <hr
+            style="border: 0; border-top: 1px solid var(--line); margin: 20px 0"
+          />
+          <div class="meta">Based in South Korea</div>
+          <div class="meta">Interested in Python and front-end development</div>
+        </aside>
+      </div>
+      <section id="skills">
+        <div class="section-head">
+          <h2>Skills & Learning</h2>
+          <p>Current learning focus</p>
+        </div>
+        <div class="skills">
+          <div class="skill"><b>Python</b><span>Area of interest</span></div>
+          <div class="skill"><b>HTML</b><span>Currently learning</span></div>
+          <div class="skill"><b>CSS</b><span>Currently learning</span></div>
+        </div>
+        <p class="meta" style="margin-top: 16px">
+          This section reflects the technologies and learning interests
+          currently shown on my public GitHub profile. It will be updated as I
+          gain more practical experience.
+        </p>
+      </section>
+      <section id="projects">
+        <div class="section-head">
+          <h2>Selected Practice Projects</h2>
+          <p>Work available in my public GitHub repository</p>
+        </div>
+        <div class="grid">
+          <div class="card project">
+            <div class="repo">GITHUB REPOSITORY · FREECODECAMP PRACTICE</div>
+            <h3>HTML & CSS Practice Collection</h3>
+            <p>
+              A collection of beginner web development exercises covering page
+              structure, forms, typography, layout, and visual styling. These
+              exercises are part of my ongoing learning process.
+            </p>
+            <div class="tagrow">
+              <span class="tag">HTML</span><span class="tag">CSS</span
+              ><span class="tag">Practice</span>
+            </div>
+            <div class="bottom">
+              <a
+                class="btn"
+                href="https://github.com/tjjoshua03/freecamp"
+                target="_blank"
+                >View Repository ↗</a
+              >
+            </div>
+          </div>
+          <div class="card project">
+            <div class="repo">PRACTICE EXERCISES</div>
+            <h3>Project Examples</h3>
+            <p>
+              Examples in the repository include Cafe Menu, Cat Photo App,
+              Colored Markers, Nutrition Label, Quiz, Registration Form, Rothko
+              Painting, and Survey Form.
+            </p>
+            <div class="tagrow">
+              <span class="tag">Page Structure</span
+              ><span class="tag">Forms</span><span class="tag">Styling</span>
+            </div>
+            <div class="bottom">
+              <a
+                class="btn"
+                href="https://github.com/tjjoshua03/freecamp"
+                target="_blank"
+                >Browse Exercises ↗</a
+              >
+            </div>
+          </div>
+        </div>
+        <p class="meta" style="margin-top: 18px">
+          Project descriptions are intentionally limited to the repository
+          contents currently visible on GitHub. More detailed case studies will
+          be added as projects are completed.
+        </p>
+      </section>
+      <section id="education">
+        <div class="section-head">
+          <h2>Education</h2>
+          <p>Academic background</p>
+        </div>
+        <div class="timeline">
+          <div class="item">
+            <h3 style="margin: 0">Seoul Cyber University</h3>
+            <div class="meta">Bachelor's Degree · Computer Science</div>
+            <p style="color: #aebbd0; margin: 8px 0 0">
+              Studying core computer science concepts and developing practical
+              programming skills through coursework and independent practice.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="approach">
+        <div class="section-head">
+          <h2>How I Learn</h2>
+          <p>My development approach</p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <h3>Learn by Building</h3>
+            <p>
+              I turn concepts into small exercises and projects to strengthen my
+              understanding through practice.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Improve Iteratively</h3>
+            <p>
+              I use version control to keep track of changes and aim to make
+              each project clearer, more useful, and easier to maintain.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="contact">
+        <div class="section-head">
+          <h2>Contact</h2>
+          <p>Connect with me</p>
+        </div>
+        <div class="card">
+          <h3>Let's connect.</h3>
+          <p>
+            For professional connections, project discussions, or collaboration
+            opportunities, please visit my GitHub profile.
+          </p>
+          <div class="actions">
+            <a
+              class="btn primary"
+              href="https://github.com/tjjoshua03"
+              target="_blank"
+              >GitHub: @tjjoshua03 ↗</a
+            ><a class="btn" href="mailto:82deseoul@gmail.com">Email Me ↗</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        © 2026 Joshua Yu. Portfolio draft — content will be updated as projects
+        and experience grow.
+      </div>
+    </footer>
+  </body>
+</html>
